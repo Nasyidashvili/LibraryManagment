@@ -1,0 +1,11 @@
+@libraryAPI_HostAddress = http://localhost:5028
+
+GET {{libraryAPI_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{libraryAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
