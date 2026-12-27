@@ -34,7 +34,7 @@ namespace Library.Shared.Repository.Implementation
                 WHERE @Search IS NULL
                    OR Title LIKE '%' + @Search + '%'
                    OR Author LIKE '%' + @Search + '%'
-                ORDER BY Title;
+                ORDER BY Id;
                 """;
             return (await connection.QueryAsync<Book>(query, new { Search = search }))
                                    .ToList();
@@ -60,6 +60,14 @@ namespace Library.Shared.Repository.Implementation
             using var connection = _dbConnectionFactory.CreateConnection();
             var query = "SELECT COUNT(1) FROM Books WHERE Isbn = @Isbn";
             var count = await connection.ExecuteScalarAsync<int>(query, new { Isbn = isbn });
+            return count > 0;
+        }
+
+        public async Task<bool> InventoryCodeExistsAsync(string inventoryCode)
+        {
+            using var connection = _dbConnectionFactory.CreateConnection();
+            var query = "SELECT COUNT(1) FROM BooksCopies WHERE InvetoryCode = @InventoryCode";
+            var count = await connection.ExecuteScalarAsync<int>(query, new { InventoryCode = inventoryCode });
             return count > 0;
         }
     }

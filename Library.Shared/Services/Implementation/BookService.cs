@@ -53,6 +53,12 @@ namespace Library.Shared.Services.Implementation
                 return (false, "Book not found.");
             }
 
+            var checkIfInventoryCodeExists = await _bookRepository.InventoryCodeExistsAsync(inventoryCode);
+            if (checkIfInventoryCodeExists)
+            {
+                return (false, "A copy with the same inventory code already exists.");
+            }
+
             var added = await _bookRepository.AddCopyBookAsync(bookId, inventoryCode);
             return added ? (true, "Copy added successfully.") : (false, "Failed to add copy.");
         }
