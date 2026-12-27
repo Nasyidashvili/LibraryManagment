@@ -36,5 +36,12 @@ namespace Library.Librarian.Controllers
             var book = await _bookService.GetBookById(id);
             return book != null ? Ok(book) : NotFound(new { message = "Book not found." });
         }
+
+        [HttpPost]
+        public async Task<IActionResult> AddCopyBook(int bookId, string inventoryCode)
+        {
+            var (success, message) = await _bookService.AddCopyBookAsync(bookId, inventoryCode);
+            return success ? Ok(new { message }) : BadRequest(new { message });
+        }
     }
 }
