@@ -1,0 +1,33 @@
+﻿create table Books
+(
+    Id            int identity
+        constraint PK_Books
+            primary key,
+    Isbn          varchar(13)                                  not null
+        constraint UQ_Books_Isbn
+            unique,
+    Title         nvarchar(200)                                not null,
+    Author        nvarchar(150)                                not null,
+    PublishedYear int,
+    CreatedAt     datetime2
+        constraint DF_Books_CreatedAt default sysutcdatetime() not null
+)
+go
+
+create table BooksCopies
+(
+    Id           int identity
+        constraint PK_BookCopies
+            primary key,
+    BookId       int                              not null
+        constraint FK_BookCopies_Books
+            references Books,
+    InvetoryCode varchar(30)                      not null
+        constraint UQ_BookCopies_InvetoryCode
+            unique,
+    Status       int
+        constraint DF_BookCopies_Status default 1 not null
+        constraint CK_BookCopies_Status
+            check ([Status] = 3 OR [Status] = 2 OR [Status] = 1)
+)
+go

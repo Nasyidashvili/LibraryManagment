@@ -5,7 +5,7 @@ using System.Text;
 
 namespace Library.Shared.Models
 {
-    public class BookCopies
+    public class BookCopy
     {
         public int Id { get; set; }
         public int BookId { get; set; }
