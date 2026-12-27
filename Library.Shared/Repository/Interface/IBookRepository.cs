@@ -12,5 +12,6 @@ namespace Library.Shared.Repository.Interface
         Task<Book?> GetBookById(int id);
         Task<bool> AddCopyBookAsync(int bookId, string InventoryCode);
         Task<bool> IsbnExistsAsync(string isbn);
+        Task<bool> InventoryCodeExistsAsync(string inventoryCode);
     }
 }
