@@ -9,7 +9,7 @@ namespace Library.Shared.Models
     {
         public int Id { get; set; }
         public int BookId { get; set; }
-        public string? InvetoryCode { get; set; }
+        public string? InventoryCode { get; set; }
         public CopyStatus Status { get; set; }
     }
 }
